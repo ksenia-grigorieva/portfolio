@@ -167,7 +167,7 @@ body{margin:0;background:#d9d6cf;color:var(--ink);font-family:'DM Sans',Arial,sa
 
 /* --- ЛОГИКА ДЛЯ ВИДЕО --- */
 
-/* Общая база (убираем черный фон) */
+/* Базовая обертка для видео */
 .video-box {
   position: relative;
   width: 100%;
@@ -180,30 +180,34 @@ body{margin:0;background:#d9d6cf;color:var(--ink);font-family:'DM Sans',Arial,sa
   align-items: center;
 }
 
-/* 1. Горизонтальные видео (Малокартинье, DISC) */
-.video-box.horizontal {
-  aspect-ratio: 16 / 9; /* Идеальные пропорции */
+/* 1 и 2 блоки (строгая высота для обоих) */
+.card.same-size {
+  height: 100%; /* Растягиваем на всю высоту */
+}
+.card.same-size .video-box.horizontal {
+  height: 200px; /* Фиксированная высота окна видео */
   background: #000;
 }
-.video-box.horizontal iframe {
+.card.same-size .video-box.horizontal iframe {
   position: absolute;
   top: 0; left: 0;
   width: 100%; height: 100%;
   border: none;
+  object-fit: cover; /* Заполняет блок ровно, без искажений */
 }
 
-/* 2. Вертикальное видео (5С) */
+/* 3 блок (вертикальное 5С - оставляем как было) */
 .video-box.vertical {
-  height: 340px; /* Увеличиваем высоту */
-  background: transparent; /* Убираем черную заливку */
+  height: 340px; 
+  background: transparent; 
 }
 .video-box.vertical iframe {
   height: 100%;
-  width: auto; /* Ширина подстраивается под пропорции видео */
+  width: auto; 
   aspect-ratio: 9 / 16;
   border: none;
-  border-radius: 4px; /* Скругляем само видео */
-  box-shadow: 0 4px 12px rgba(0,0,0,0.15); /* Немного тени для объема */
+  border-radius: 4px; 
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15); 
 }
 
 .card p.small {
@@ -499,7 +503,8 @@ body{margin:0;background:#d9d6cf;color:var(--ink);font-family:'DM Sans',Arial,sa
     <span class="meta">Демо / 06</span>
   </div>
   <div class="columns">
-    <div class="card">
+    <!-- 1 БЛОК (добавлен класс same-size) -->
+    <div class="card same-size">
       <div class="num">01</div>
       <h3>Курс «Дело №1951. Малокартинье»</h3>
       <div class="video-box horizontal">
@@ -508,7 +513,8 @@ body{margin:0;background:#d9d6cf;color:var(--ink);font-family:'DM Sans',Arial,sa
       <p class="small">Интерактивный квест с элементами нуарного детектива. Вёрстка на HTML/CSS/JS.</p>
     </div>
     
-    <div class="card">
+    <!-- 2 БЛОК (добавлен класс same-size) -->
+    <div class="card same-size">
       <div class="num">02</div>
       <h3>Фрагмент курса «Модель DISC»</h3>
       <div class="video-box horizontal">
@@ -517,6 +523,7 @@ body{margin:0;background:#d9d6cf;color:var(--ink);font-family:'DM Sans',Arial,sa
       <p class="small">Вёрстка в PowerPoint на базе триггерной анимации.</p>
     </div>
 
+    <!-- 3 БЛОК (остается как есть) -->
     <div class="card">
       <div class="num">03</div>
       <h3>Фрагмент курса «5С для ресторанов»</h3>
