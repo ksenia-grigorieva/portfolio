@@ -132,7 +132,7 @@ body{margin:0;background:#d9d6cf;color:var(--ink);font-family:'DM Sans',Arial,sa
 .eyebrow{font:11px 'DM Mono',monospace;text-transform:uppercase;letter-spacing:.08em;color:#45443e}
 .section-head em{font-family:'Playfair Display',serif;font-style:italic;color:var(--red);font-weight:700}
 
-/* Сетка карточек */
+/* Сетка карточек - выравнивание по верху */
 .columns{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:start;}
 .columns.two-col{grid-template-columns:repeat(2,1fr)}
 .card{
@@ -143,6 +143,7 @@ body{margin:0;background:#d9d6cf;color:var(--ink);font-family:'DM Sans',Arial,sa
   transition: transform 0.2s, box-shadow 0.2s;
   display: flex;
   flex-direction: column;
+  height: 100%; /* Заполняет доступную высоту */
 }
 .card:hover {
   transform: translate(-2px, -2px);
@@ -161,13 +162,12 @@ body{margin:0;background:#d9d6cf;color:var(--ink);font-family:'DM Sans',Arial,sa
   margin: 22px 0 10px;
   letter-spacing: -.04em;
   flex-shrink: 0;
-  min-height: 2.4em;
+  min-height: 2.6em; /* Выравниваем заголовки по высоте */
 }
 .num{font:12px 'DM Mono',monospace;color:var(--red);flex-shrink: 0;}
 
 /* --- ЛОГИКА ДЛЯ ВИДЕО --- */
 
-/* Базовая обертка для видео */
 .video-box {
   position: relative;
   width: 100%;
@@ -180,23 +180,19 @@ body{margin:0;background:#d9d6cf;color:var(--ink);font-family:'DM Sans',Arial,sa
   align-items: center;
 }
 
-/* 1 и 2 блоки (строгая высота для обоих) */
-.card.same-size {
-  height: 100%; /* Растягиваем на всю высоту */
-}
-.card.same-size .video-box.horizontal {
-  height: 200px; /* Фиксированная высота окна видео */
+/* 1 и 2 блоки (короткие, 16:9) */
+.video-box.horizontal {
+  aspect-ratio: 16 / 9;
   background: #000;
 }
-.card.same-size .video-box.horizontal iframe {
+.video-box.horizontal iframe {
   position: absolute;
   top: 0; left: 0;
   width: 100%; height: 100%;
   border: none;
-  object-fit: cover; /* Заполняет блок ровно, без искажений */
 }
 
-/* 3 блок (вертикальное 5С - оставляем как было) */
+/* 3 блок (высокий, вертикальный) */
 .video-box.vertical {
   height: 340px; 
   background: transparent; 
@@ -210,6 +206,7 @@ body{margin:0;background:#d9d6cf;color:var(--ink);font-family:'DM Sans',Arial,sa
   box-shadow: 0 4px 12px rgba(0,0,0,0.15); 
 }
 
+/* Текст прижимаем к низу */
 .card p.small {
   margin-top: auto;
 }
@@ -503,8 +500,8 @@ body{margin:0;background:#d9d6cf;color:var(--ink);font-family:'DM Sans',Arial,sa
     <span class="meta">Демо / 06</span>
   </div>
   <div class="columns">
-    <!-- 1 БЛОК (добавлен класс same-size) -->
-    <div class="card same-size">
+    <!-- 1 БЛОК -->
+    <div class="card">
       <div class="num">01</div>
       <h3>Курс «Дело №1951. Малокартинье»</h3>
       <div class="video-box horizontal">
@@ -513,8 +510,8 @@ body{margin:0;background:#d9d6cf;color:var(--ink);font-family:'DM Sans',Arial,sa
       <p class="small">Интерактивный квест с элементами нуарного детектива. Вёрстка на HTML/CSS/JS.</p>
     </div>
     
-    <!-- 2 БЛОК (добавлен класс same-size) -->
-    <div class="card same-size">
+    <!-- 2 БЛОК -->
+    <div class="card">
       <div class="num">02</div>
       <h3>Фрагмент курса «Модель DISC»</h3>
       <div class="video-box horizontal">
@@ -523,7 +520,7 @@ body{margin:0;background:#d9d6cf;color:var(--ink);font-family:'DM Sans',Arial,sa
       <p class="small">Вёрстка в PowerPoint на базе триггерной анимации.</p>
     </div>
 
-    <!-- 3 БЛОК (остается как есть) -->
+    <!-- 3 БЛОК -->
     <div class="card">
       <div class="num">03</div>
       <h3>Фрагмент курса «5С для ресторанов»</h3>
