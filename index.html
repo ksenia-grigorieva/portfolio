@@ -132,18 +132,25 @@ body{margin:0;background:#d9d6cf;color:var(--ink);font-family:'DM Sans',Arial,sa
 .eyebrow{font:11px 'DM Mono',monospace;text-transform:uppercase;letter-spacing:.08em;color:#45443e}
 .section-head em{font-family:'Playfair Display',serif;font-style:italic;color:var(--red);font-weight:700}
 
-/* Сетка карточек - выравнивание по верху */
-.columns{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:start;}
+/* --- СЕТКА КАРТОЧЕК --- */
+.columns {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  align-items: stretch; /* Заставляет все карточки быть одинаковой высоты */
+}
 .columns.two-col{grid-template-columns:repeat(2,1fr)}
-.card{
+
+.card {
   border: 2px solid var(--ink);
   padding: 24px;
   background: #f8f6f0;
   box-shadow: 6px 6px 0 var(--ink);
   transition: transform 0.2s, box-shadow 0.2s;
+  
+  /* Флекс-колонка для выравнивания контента внутри */
   display: flex;
   flex-direction: column;
-  height: 100%; /* Заполняет доступную высоту */
 }
 .card:hover {
   transform: translate(-2px, -2px);
@@ -162,12 +169,11 @@ body{margin:0;background:#d9d6cf;color:var(--ink);font-family:'DM Sans',Arial,sa
   margin: 22px 0 10px;
   letter-spacing: -.04em;
   flex-shrink: 0;
-  min-height: 2.6em; /* Выравниваем заголовки по высоте */
+  min-height: 2.6em; /* Одинаковая высота заголовков */
 }
 .num{font:12px 'DM Mono',monospace;color:var(--red);flex-shrink: 0;}
 
-/* --- ЛОГИКА ДЛЯ ВИДЕО --- */
-
+/* --- ВИДЕО --- */
 .video-box {
   position: relative;
   width: 100%;
@@ -180,7 +186,7 @@ body{margin:0;background:#d9d6cf;color:var(--ink);font-family:'DM Sans',Arial,sa
   align-items: center;
 }
 
-/* 1 и 2 блоки (короткие, 16:9) */
+/* Горизонтальные (1 и 2) */
 .video-box.horizontal {
   aspect-ratio: 16 / 9;
   background: #000;
@@ -192,9 +198,9 @@ body{margin:0;background:#d9d6cf;color:var(--ink);font-family:'DM Sans',Arial,sa
   border: none;
 }
 
-/* 3 блок (высокий, вертикальный) */
+/* Вертикальное (3) */
 .video-box.vertical {
-  height: 340px; 
+  height: 280px; /* Уменьшил высоту, чтобы блок не был гигантским */
   background: transparent; 
 }
 .video-box.vertical iframe {
@@ -206,11 +212,11 @@ body{margin:0;background:#d9d6cf;color:var(--ink);font-family:'DM Sans',Arial,sa
   box-shadow: 0 4px 12px rgba(0,0,0,0.15); 
 }
 
-/* Текст прижимаем к низу */
+/* Выравнивание текста по нижнему краю */
 .card p.small {
-  margin-top: auto;
+  margin-top: auto; 
+  margin-bottom: 0;
 }
-
 /* --------------------------------- */
 
 .case{
@@ -292,7 +298,7 @@ body{margin:0;background:#d9d6cf;color:var(--ink);font-family:'DM Sans',Arial,sa
   .process article+article{padding-left:0}
   .process article:last-child{border-bottom:0}
   .accent-plate{max-width:100%}
-  .video-box.vertical { height: 300px; }
+  .video-box.vertical { height: 280px; }
 }
 </style>
 </head>
