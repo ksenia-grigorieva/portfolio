@@ -132,15 +132,17 @@ body{margin:0;background:#d9d6cf;color:var(--ink);font-family:'DM Sans',Arial,sa
 .eyebrow{font:11px 'DM Mono',monospace;text-transform:uppercase;letter-spacing:.08em;color:#45443e}
 .section-head em{font-family:'Playfair Display',serif;font-style:italic;color:var(--red);font-weight:700}
 
-.columns{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+/* Сетка карточек с видео */
+.columns{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:stretch;}
 .columns.two-col{grid-template-columns:repeat(2,1fr)}
 .card{
   border: 2px solid var(--ink);
   padding: 24px;
-  min-height: 170px;
   background: #f8f6f0;
   box-shadow: 6px 6px 0 var(--ink);
   transition: transform 0.2s, box-shadow 0.2s;
+  display: flex;
+  flex-direction: column;
 }
 .card:hover {
   transform: translate(-2px, -2px);
@@ -158,9 +160,33 @@ body{margin:0;background:#d9d6cf;color:var(--ink);font-family:'DM Sans',Arial,sa
   font-size: 21px;
   margin: 22px 0 10px;
   letter-spacing: -.04em;
+  flex-shrink: 0;
+}
+.card p.small {
+  margin-top: auto; /* Прижимает текст к низу карточки */
 }
 
-.num{font:12px 'DM Mono',monospace;color:var(--red)}
+.num{font:12px 'DM Mono',monospace;color:var(--red);flex-shrink: 0;}
+
+/* Обертка для видео с фиксированной высотой */
+.video-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9; /* Задаем жесткие пропорции для всех */
+  background: #000;
+  border-radius: 4px;
+  overflow: hidden;
+  margin: 14px 0 18px;
+  flex-shrink: 0;
+}
+.video-wrap iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
+}
 
 .case{
   display: grid;
@@ -213,43 +239,6 @@ body{margin:0;background:#d9d6cf;color:var(--ink);font-family:'DM Sans',Arial,sa
 .process article:last-child{border-right:0}
 .process .big{font-size:clamp(38px,6vw,70px);font-weight:800;letter-spacing:-.08em}
 .footnote{font:10px 'DM Mono',monospace;text-transform:uppercase;letter-spacing:.08em}
-
-/* Плейсхолдеры под скринкасты */
-.video-slot{
-  border:2px dashed var(--ink);
-  aspect-ratio:16/9;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:center;
-  gap:8px;
-  background:#171714;
-  color:var(--paper);
-  margin:14px 0 18px;
-  padding:20px;
-  text-align:center;
-  position:relative;
-  overflow:hidden;
-}
-.video-slot:before{
-  content:'';
-  position:absolute;
-  inset:0;
-  background-image:radial-gradient(rgba(244,241,233,.18) 1px, transparent 1px);
-  background-size:14px 14px;
-  opacity:.5;
-  pointer-events:none;
-}
-.video-slot strong{font-size:22px;letter-spacing:-.03em;z-index:1}
-.video-slot .meta{color:var(--yellow);z-index:1}
-.video-slot .play{
-  width:54px;height:54px;border-radius:50%;
-  background:var(--red);
-  border:2px solid var(--paper);
-  display:grid;place-items:center;
-  font-size:20px;color:var(--paper);
-  z-index:1;margin-bottom:4px;
-}
 
 .contacts{display:flex;gap:30px;margin-top:20px;font:14px 'DM Sans',sans-serif;flex-wrap:wrap}
 .contacts a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--ink);padding-bottom:2px}
@@ -488,27 +477,29 @@ body{margin:0;background:#d9d6cf;color:var(--ink);font-family:'DM Sans',Arial,sa
     <div class="card">
       <div class="num">01</div>
       <h3>Курс «Дело №1951. Малокартинье»</h3>
-      <!-- ВСТАВЛЕННЫЙ ПЛЕЕР KINESCOPE (Малокартинье) -->
-      <div style="position: relative; padding-top: 55.34%; width: 100%; margin: 14px 0 18px;">
-        <iframe src="https://kinescope.io/embed/wMdwgbTmv4QxJNZydGwffb" allow="autoplay; fullscreen; picture-in-picture; encrypted-media; gyroscope; accelerometer; clipboard-write; screen-wake-lock;" frameborder="0" allowfullscreen style="position: absolute; width: 100%; height: 100%; top: 0; left: 0; border-radius: 4px;"></iframe>
+      <!-- Обертка видео (16:9) -->
+      <div class="video-wrap">
+        <iframe src="https://kinescope.io/embed/wMdwgbTmv4QxJNZydGwffb" allow="autoplay; fullscreen; picture-in-picture; encrypted-media; gyroscope; accelerometer; clipboard-write; screen-wake-lock;" frameborder="0" allowfullscreen></iframe>
       </div>
       <p class="small">Интерактивный квест с элементами нуарного детектива. Вёрстка на HTML/CSS/JS.</p>
     </div>
+    
     <div class="card">
       <div class="num">02</div>
       <h3>Фрагмент курса «Модель DISC»</h3>
-      <!-- ВСТАВЛЕННЫЙ ПЛЕЕР KINESCOPE (DISC) -->
-      <div style="position: relative; padding-top: 62.5%; width: 100%; margin: 14px 0 18px;">
-        <iframe src="https://kinescope.io/embed/q3LMQMKW3bYf1GhjHJBXGi" allow="autoplay; fullscreen; picture-in-picture; encrypted-media; gyroscope; accelerometer; clipboard-write; screen-wake-lock;" frameborder="0" allowfullscreen style="position: absolute; width: 100%; height: 100%; top: 0; left: 0; border-radius: 4px;"></iframe>
+      <!-- Обертка видео (16:9) -->
+      <div class="video-wrap">
+        <iframe src="https://kinescope.io/embed/q3LMQMKW3bYf1GhjHJBXGi" allow="autoplay; fullscreen; picture-in-picture; encrypted-media; gyroscope; accelerometer; clipboard-write; screen-wake-lock;" frameborder="0" allowfullscreen></iframe>
       </div>
       <p class="small">Вёрстка в PowerPoint на базе триггерной анимации.</p>
     </div>
+
     <div class="card">
       <div class="num">03</div>
       <h3>Фрагмент курса «5С для ресторанов»</h3>
-      <!-- ВСТАВЛЕННЫЙ ПЛЕЕР KINESCOPE (5С) -->
-      <div style="position: relative; padding-top: 222.22%; width: 100%; margin: 14px 0 18px;">
-        <iframe src="https://kinescope.io/embed/4vNPLCNcMgUTBVfHgB13Dh" allow="autoplay; fullscreen; picture-in-picture; encrypted-media; gyroscope; accelerometer; clipboard-write; screen-wake-lock;" frameborder="0" allowfullscreen style="position: absolute; width: 100%; height: 100%; top: 0; left: 0; border-radius: 4px;"></iframe>
+      <!-- Обертка видео (16:9) -->
+      <div class="video-wrap">
+        <iframe src="https://kinescope.io/embed/4vNPLCNcMgUTBVfHgB13Dh" allow="autoplay; fullscreen; picture-in-picture; encrypted-media; gyroscope; accelerometer; clipboard-write; screen-wake-lock;" frameborder="0" allowfullscreen></iframe>
       </div>
       <p class="small">Курс создан методом вайбкодинга.</p>
     </div>
@@ -539,7 +530,7 @@ body{margin:0;background:#d9d6cf;color:var(--ink);font-family:'DM Sans',Arial,sa
     </div>
   </div>
 
-  <!-- КОНТАКТЫ: ТОЛЬКО EMAIL И TELEGRAM -->
+  <!-- КОНТАКТЫ -->
   <div id="contact" class="section-head">
     <h2>Расскажите,<br>что нужно <em>решить</em></h2>
     <span class="meta">Связь / 08</span>
@@ -547,7 +538,7 @@ body{margin:0;background:#d9d6cf;color:var(--ink);font-family:'DM Sans',Arial,sa
   <p class="small" style="max-width:500px">Напишите пару предложений о задаче — что не получается или что хочется сделать. Я отвечу, с чего можно начать, и предложу понятный следующий шаг.</p>
 
   <div class="contacts">
-    <span>✉️ <a href="/cdn-cgi/l/email-protection#f49fab93869d939b869d918295cdc6b499959d98da8681"><span class="__cf_email__" data-cfemail="7813271f0a111f170a111d0e19414a3815191114560a0d">[email&#160;protected]</span></a></span>
+    <span>✉️ <a href="mailto:k_grigorieva92@mail.ru">k_grigorieva92@mail.ru</a></span>
     <span>✈️ <a href="https://t.me/k_grogorieva92" target="_blank" rel="noopener">Telegram: @k_grogorieva92</a></span>
     <span>📍 Красноярск / удалённо / гибрид</span>
   </div>
@@ -555,5 +546,5 @@ body{margin:0;background:#d9d6cf;color:var(--ink);font-family:'DM Sans',Arial,sa
   <div class="footnote" style="margin-top:40px;text-align:center;opacity:.5">© 2026 Ксения Григорьева · Методист / Разработчик e-learning</div>
 
 </div></div>
-<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script></body>
+</body>
 </html>
