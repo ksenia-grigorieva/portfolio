@@ -132,8 +132,8 @@ body{margin:0;background:#d9d6cf;color:var(--ink);font-family:'DM Sans',Arial,sa
 .eyebrow{font:11px 'DM Mono',monospace;text-transform:uppercase;letter-spacing:.08em;color:#45443e}
 .section-head em{font-family:'Playfair Display',serif;font-style:italic;color:var(--red);font-weight:700}
 
-/* Сетка карточек с видео - выравниваем по верхнему краю */
-.columns{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:start;}
+/* Сетка карточек */
+.columns{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:stretch;}
 .columns.two-col{grid-template-columns:repeat(2,1fr)}
 .card{
   border: 2px solid var(--ink);
@@ -161,43 +161,39 @@ body{margin:0;background:#d9d6cf;color:var(--ink);font-family:'DM Sans',Arial,sa
   margin: 22px 0 10px;
   letter-spacing: -.04em;
   flex-shrink: 0;
-  min-height: 2.4em; /* Чтобы заголовки были одной высоты */
+  min-height: 2.4em;
 }
-
+.card p.small {
+  margin-top: auto;
+}
 .num{font:12px 'DM Mono',monospace;color:var(--red);flex-shrink: 0;}
 
-/* Обертка для видео */
-.video-wrap {
+/* Контейнер для видео с фиксированной высотой */
+.video-box {
   position: relative;
   width: 100%;
+  height: 230px; /* Фиксированная высота для всех блоков */
   background: #000;
   border-radius: 4px;
   overflow: hidden;
   margin: 14px 0 18px;
   flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
-/* Горизонтальные видео */
-.video-wrap.horizontal {
-  aspect-ratio: 16 / 9;
-}
-/* Вертикальное видео (5С) */
-.video-wrap.vertical {
-  aspect-ratio: 9 / 16;
-  max-height: 460px; /* Ограничиваем высоту, чтобы не было гигантским */
-  margin-left: auto;
-  margin-right: auto;
-  max-width: 260px; /* Сужаем, чтобы стояло по центру */
-}
-.video-wrap iframe {
-  position: absolute;
-  top: 0;
-  left: 0;
+
+/* Горизонтальные видео заполняют блок целиком */
+.video-box.horizontal iframe {
   width: 100%;
   height: 100%;
   border: none;
 }
-.card p.small {
-  margin-top: auto; /* Текст прижимается к низу */
+/* Вертикальное видео (5С) центрируется и уменьшается */
+.video-box.vertical iframe {
+  height: 100%;
+  aspect-ratio: 9 / 16;
+  border: none;
 }
 
 .case{
@@ -279,7 +275,7 @@ body{margin:0;background:#d9d6cf;color:var(--ink);font-family:'DM Sans',Arial,sa
   .process article+article{padding-left:0}
   .process article:last-child{border-bottom:0}
   .accent-plate{max-width:100%}
-  .video-wrap.vertical { max-height: none; max-width: 100%; }
+  .video-box { height: 220px; }
 }
 </style>
 </head>
@@ -490,8 +486,7 @@ body{margin:0;background:#d9d6cf;color:var(--ink);font-family:'DM Sans',Arial,sa
     <div class="card">
       <div class="num">01</div>
       <h3>Курс «Дело №1951. Малокартинье»</h3>
-      <!-- Горизонтальное видео -->
-      <div class="video-wrap horizontal">
+      <div class="video-box horizontal">
         <iframe src="https://kinescope.io/embed/wMdwgbTmv4QxJNZydGwffb" allow="autoplay; fullscreen; picture-in-picture; encrypted-media; gyroscope; accelerometer; clipboard-write; screen-wake-lock;" frameborder="0" allowfullscreen></iframe>
       </div>
       <p class="small">Интерактивный квест с элементами нуарного детектива. Вёрстка на HTML/CSS/JS.</p>
@@ -500,8 +495,7 @@ body{margin:0;background:#d9d6cf;color:var(--ink);font-family:'DM Sans',Arial,sa
     <div class="card">
       <div class="num">02</div>
       <h3>Фрагмент курса «Модель DISC»</h3>
-      <!-- Горизонтальное видео -->
-      <div class="video-wrap horizontal">
+      <div class="video-box horizontal">
         <iframe src="https://kinescope.io/embed/q3LMQMKW3bYf1GhjHJBXGi" allow="autoplay; fullscreen; picture-in-picture; encrypted-media; gyroscope; accelerometer; clipboard-write; screen-wake-lock;" frameborder="0" allowfullscreen></iframe>
       </div>
       <p class="small">Вёрстка в PowerPoint на базе триггерной анимации.</p>
@@ -510,8 +504,7 @@ body{margin:0;background:#d9d6cf;color:var(--ink);font-family:'DM Sans',Arial,sa
     <div class="card">
       <div class="num">03</div>
       <h3>Фрагмент курса «5С для ресторанов»</h3>
-      <!-- Вертикальное видео (адаптировано) -->
-      <div class="video-wrap vertical">
+      <div class="video-box vertical">
         <iframe src="https://kinescope.io/embed/4vNPLCNcMgUTBVfHgB13Dh" allow="autoplay; fullscreen; picture-in-picture; encrypted-media; gyroscope; accelerometer; clipboard-write; screen-wake-lock;" frameborder="0" allowfullscreen></iframe>
       </div>
       <p class="small">Курс создан методом вайбкодинга.</p>
